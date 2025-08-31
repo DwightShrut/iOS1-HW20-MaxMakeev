@@ -18,7 +18,6 @@
 		E9482C022E5A546A00E9F37F /* Exceptions for "iOS1-HW20-MaxMakeev" folder in "iOS1-HW20-MaxMakeev" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
 				Resources/Configuration/Info.plist,
 			);
 			target = E9482BEF2E5A546800E9F37F /* iOS1-HW20-MaxMakeev */;
