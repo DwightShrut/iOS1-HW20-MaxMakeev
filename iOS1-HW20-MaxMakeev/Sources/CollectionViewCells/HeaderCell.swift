@@ -48,14 +48,16 @@ class HeaderCell: UICollectionReusableView {
     private func setupLayout() {
         label.snp.makeConstraints { make in
             make.top.bottom.equalTo(self)
-            make.left.equalTo(self).inset(12)
+            make.left.equalTo(self)
         }
         
         button.snp.makeConstraints { make in
             make.top.equalTo(self)
-            make.right.equalTo(self).inset(15)
+            make.right.equalTo(self)
         }
     }
+    
+    // MARK: - Configure
     
     func configure(with text: String, buttonText: String) {
         button.setTitle(buttonText, for: .normal)
