@@ -14,25 +14,25 @@ struct TableModel: Hashable {
 
 extension TableModel {
     static let mediaTypeModelArray: [TableModel] = [
-        TableModel(image: TableImages.video, title: "Видео"),
-        TableModel(image: TableImages.selfie, title: "Селфи"),
-        TableModel(image: TableImages.livePhoto, title: "Фото Live Photo"),
-        TableModel(image: TableImages.portrets, title: "Портреты"),
-        TableModel(image: TableImages.pano, title: "Панорамы"),
-        TableModel(image: TableImages.shots, title: "Снимки экрана"),
-        TableModel(image: TableImages.animated, title: "Анимированные")
+        TableModel(image: TableImages.video, title: TableTitle.videos),
+        TableModel(image: TableImages.selfie, title: TableTitle.selfie),
+        TableModel(image: TableImages.livePhoto, title: TableTitle.livePhoto),
+        TableModel(image: TableImages.portrets, title: TableTitle.portrets),
+        TableModel(image: TableImages.pano, title: TableTitle.pano),
+        TableModel(image: TableImages.shots, title: TableTitle.shots),
+        TableModel(image: TableImages.animated, title: TableTitle.animated)
     ]
     
     static let othersModelArray: [TableModel] = [
-        TableModel(image: TableImages.hiden, title: "Скрытые"),
-        TableModel(image: TableImages.deleted, title: "Недавно удаленные"),
-        TableModel(image: TableImages.duplicates, title: "Дубликаты"),
-        TableModel(image: TableImages.checks, title: "Чеки"),
-        TableModel(image: TableImages.illustrations, title: "Иллюстрации"),
-        TableModel(image: TableImages.saved, title: "Недавно сохраненные"),
-        TableModel(image: TableImages.viewed, title: "Недавно просмотренно"),
-        TableModel(image: TableImages.documents, title: "Документы"),
-        TableModel(image: TableImages.imported, title: "Импортировано")
+        TableModel(image: TableImages.hiden, title: TableTitle.hiden),
+        TableModel(image: TableImages.deleted, title: TableTitle.deleted),
+        TableModel(image: TableImages.duplicates, title: TableTitle.duplicates),
+        TableModel(image: TableImages.checks, title: TableTitle.checks),
+        TableModel(image: TableImages.illustrations, title: TableTitle.illustrations),
+        TableModel(image: TableImages.saved, title: TableTitle.saved),
+        TableModel(image: TableImages.viewed, title: TableTitle.viewed),
+        TableModel(image: TableImages.documents, title: TableTitle.documents),
+        TableModel(image: TableImages.imported, title: TableTitle.imported)
     ]
 }
 
@@ -53,4 +53,23 @@ enum TableImages {
     static let viewed = UIImage(systemName: "eye")
     static let documents = UIImage(systemName: "text.document")
     static let imported = UIImage(systemName: "square.and.arrow.down")
+}
+
+enum TableTitle {
+    static let videos = "Видео"
+    static let selfie =  "Селфи"
+    static let livePhoto = "Фото Live Photo"
+    static let portrets = "Портреты"
+    static let pano = "Панорамы"
+    static let shots = "Снимки экрана"
+    static let animated = "Анимированные"
+    static let hiden = "Скрытые"
+    static let deleted = "Недавно удаленные"
+    static let duplicates = "Дубликаты"
+    static let checks = "Чеки"
+    static let illustrations = "Иллюстрации"
+    static let saved = "Недавно сохраненные"
+    static let viewed = "Недавно просмотренно"
+    static let documents = "Документы"
+    static let imported = "Импортировано"
 }
