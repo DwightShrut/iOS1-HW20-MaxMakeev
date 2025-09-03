@@ -18,11 +18,27 @@ class AlbumsViewController: UIViewController {
             frame: .zero,
             collectionViewLayout: layout
         )
-        collectionView.register(MyAlbumsCell.self, forCellWithReuseIdentifier: MyAlbumsCell.identifier)
-        collectionView.register(SharedAlbumsCell.self, forCellWithReuseIdentifier: SharedAlbumsCell.identifier)
-        collectionView.register(MediaTypesCell.self, forCellWithReuseIdentifier: MediaTypesCell.identifier)
-        collectionView.register(OthersCell.self, forCellWithReuseIdentifier: OthersCell.identifier)
-        collectionView.register(HeaderCell.self, forSupplementaryViewOfKind:UICollectionView.elementKindSectionHeader, withReuseIdentifier: HeaderCell.identifier)
+        collectionView.register(
+            MyAlbumsCell.self,
+            forCellWithReuseIdentifier: MyAlbumsCell.identifier
+        )
+        collectionView.register(
+            SharedAlbumsCell.self,
+            forCellWithReuseIdentifier: SharedAlbumsCell.identifier
+        )
+        collectionView.register(
+            MediaTypesCell.self,
+            forCellWithReuseIdentifier: MediaTypesCell.identifier
+        )
+        collectionView.register(
+            OthersCell.self,
+            forCellWithReuseIdentifier: OthersCell.identifier
+        )
+        collectionView.register(
+            HeaderCell.self,
+            forSupplementaryViewOfKind:UICollectionView.elementKindSectionHeader,
+            withReuseIdentifier: HeaderCell.identifier
+        )
         collectionView.delegate = self
         collectionView.dataSource = self
         return collectionView
@@ -70,9 +86,9 @@ class AlbumsViewController: UIViewController {
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = NSDirectionalEdgeInsets(
                     top: 0,
-                    leading: 10,
+                    leading: 5,
                     bottom: 0,
-                    trailing: 0
+                    trailing: 5
                 )
                 
                 let groupSize = NSCollectionLayoutSize(
@@ -83,6 +99,12 @@ class AlbumsViewController: UIViewController {
                     layoutSize: groupSize,
                     subitem: layoutItem,
                     count: 2
+                )
+                layoutGroup.contentInsets = NSDirectionalEdgeInsets(
+                    top: 0,
+                    leading: 0,
+                    bottom: 0,
+                    trailing: 10
                 )
                 
                 let layoutSection = NSCollectionLayoutSection(group: layoutGroup)
@@ -115,9 +137,9 @@ class AlbumsViewController: UIViewController {
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = .init(
                     top: 0,
-                    leading: 10,
+                    leading: 5,
                     bottom: 0,
-                    trailing: 0
+                    trailing: 5
                 )
                 
                 let groupSize = NSCollectionLayoutSize(
@@ -147,14 +169,15 @@ class AlbumsViewController: UIViewController {
                 layoutSection.contentInsets = NSDirectionalEdgeInsets(
                     top: 0,
                     leading: 0,
-                    bottom: 5,
-                    trailing: 0
+                    bottom: 0,
+                    trailing: 5
                 )
                 return layoutSection
             case 2:
                 let itemSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalHeight(1))
+                    heightDimension: .fractionalHeight(1)
+                )
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = NSDirectionalEdgeInsets(
                     top: 0,
@@ -165,7 +188,8 @@ class AlbumsViewController: UIViewController {
                 
                 let groupSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalWidth(1 / 1.2))
+                    heightDimension: .fractionalWidth(1 / 1.2)
+                )
                 let layoutGroup = NSCollectionLayoutGroup.vertical(
                     layoutSize: groupSize,
                     subitems: [layoutItem]
@@ -201,7 +225,8 @@ class AlbumsViewController: UIViewController {
             default:
                 let itemSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalHeight(1))
+                    heightDimension: .fractionalHeight(1)
+                )
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = NSDirectionalEdgeInsets(
                     top: 0,
@@ -212,7 +237,8 @@ class AlbumsViewController: UIViewController {
                 
                 let groupSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalWidth(1))
+                    heightDimension: .fractionalWidth(1)
+                )
                 let layoutGroup = NSCollectionLayoutGroup.vertical(
                     layoutSize: groupSize,
                     subitems: [layoutItem]
@@ -249,7 +275,7 @@ class AlbumsViewController: UIViewController {
         }
     }
 }
-    
+
 extension AlbumsViewController: UICollectionViewDelegate, UICollectionViewDataSource {
     
     func collectionView(
