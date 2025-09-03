@@ -13,13 +13,19 @@ class HeaderCell: UICollectionReusableView {
     
     // MARK: - Outlets
     
-    var label: UILabel = {
+    private lazy var separatorView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .systemGray6
+        return view
+    }()
+    
+    private lazy var label: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 25, weight: .bold)
         return label
     }()
     
-    var button: UIButton = {
+    private lazy var button: UIButton = {
         let button = UIButton()
         button.setTitleColor(.systemBlue, for: .normal)
         button.setTitle("Все", for: .normal)
@@ -41,18 +47,25 @@ class HeaderCell: UICollectionReusableView {
     // MARK: - Setup
     
     private func setupHierarchy() {
+        addSubview(separatorView)
         addSubview(label)
         addSubview(button)
     }
     
     private func setupLayout() {
+        separatorView.snp.makeConstraints { make in
+            make.left.right.equalTo(self)
+            make.height.equalTo(1)
+        }
+        
         label.snp.makeConstraints { make in
-            make.top.bottom.equalTo(self)
+            make.bottom.equalTo(self)
+            make.top.equalTo(self).offset(8)
             make.left.equalTo(self)
         }
         
         button.snp.makeConstraints { make in
-            make.top.equalTo(self)
+            make.top.equalTo(self).offset(8)
             make.right.equalTo(self)
         }
     }
