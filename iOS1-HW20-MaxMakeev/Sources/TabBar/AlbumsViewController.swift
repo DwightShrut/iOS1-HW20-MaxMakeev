@@ -8,7 +8,7 @@
 import UIKit
 import SnapKit
 
-class AlbumsViewController: UIViewController {
+final class AlbumsViewController: UIViewController {
     
     // MARK: - Outlets
     
@@ -27,12 +27,12 @@ class AlbumsViewController: UIViewController {
             forCellWithReuseIdentifier: SharedAlbumsCell.identifier
         )
         collectionView.register(
-            MediaTypesCell.self,
-            forCellWithReuseIdentifier: MediaTypesCell.identifier
+            MediaTypesCollectionViewCell.self,
+            forCellWithReuseIdentifier: MediaTypesCollectionViewCell.identifier
         )
         collectionView.register(
-            OthersCell.self,
-            forCellWithReuseIdentifier: OthersCell.identifier
+            OthersCollectionViewCell.self,
+            forCellWithReuseIdentifier: OthersCollectionViewCell.identifier
         )
         collectionView.register(
             HeaderCell.self,
@@ -114,15 +114,17 @@ extension AlbumsViewController: UICollectionViewDelegate, UICollectionViewDataSo
             }
         case 2:
             guard let cell = collectionView.dequeueReusableCell(
-                withReuseIdentifier: MediaTypesCell.identifier,
+                withReuseIdentifier: MediaTypesCollectionViewCell.identifier,
                 for: indexPath
-            ) as? MediaTypesCell else { return UICollectionViewCell() }
+            ) as? MediaTypesCollectionViewCell else { return UICollectionViewCell() }
+            cell.configure(with: CellModel.modelArray[indexPath.section][indexPath.item])
             return cell
         default:
             guard let cell = collectionView.dequeueReusableCell(
-                withReuseIdentifier: OthersCell.identifier,
+                withReuseIdentifier: OthersCollectionViewCell.identifier,
                 for: indexPath
-            ) as? OthersCell else { return UICollectionViewCell() }
+            ) as? OthersCollectionViewCell else { return UICollectionViewCell() }
+            cell.configure(with: CellModel.modelArray[indexPath.section][indexPath.item])
             return cell
         }
     }
@@ -194,9 +196,9 @@ extension AlbumsViewController: UICollectionViewDelegate, UICollectionViewDataSo
         case 1:
             print("Нажата ячейка \(CellModel.modelArray[indexPath.section][indexPath.row].description ?? "Error! Unknown section") в разделе Общие Альбомы")
         case 2:
-            print("Нажата ячейка \(CellModel.modelArray[indexPath.section][indexPath.row].description ?? "Error! Unknown section") в разделе ")
+            print("Нажата ячейка \(CellModel.modelArray[indexPath.section][indexPath.row].title ?? "Error! Unknown section") в разделе Типы Медиафайлов")
         default:
-            print("Нажата ячейка \(CellModel.modelArray[indexPath.section][indexPath.row].description ?? "Error! Unknown section") в разделе Другое")
+            print("Нажата ячейка \(CellModel.modelArray[indexPath.section][indexPath.row].title ?? "Error! Unknown section") в разделе Другое")
         }
     }
 }

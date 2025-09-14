@@ -7,6 +7,26 @@
 import UIKit
 
 final class AlbumsLayout {
+    
+    // MARK: - Adaptive Sizing
+    
+    private static var screenWidth: CGFloat {
+        UIScreen.main.bounds.width
+    }
+    
+    private static var adaptiveItemWidth: CGFloat {
+        return screenWidth / 2
+    }
+    
+    private static var adaptiveItemHeight: CGFloat {
+            return screenWidth * 0.6
+    }
+    
+    private static var adaptiveSpacing: CGFloat {
+        return 8
+    }
+
+    
     static func createLayout() -> UICollectionViewCompositionalLayout {
         return UICollectionViewCompositionalLayout { sectionIndex, _ in
             switch sectionIndex {
@@ -18,26 +38,21 @@ final class AlbumsLayout {
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = NSDirectionalEdgeInsets(
                     top: 0,
-                    leading: 5,
+                    leading: adaptiveSpacing / 2,
                     bottom: 0,
-                    trailing: 5
+                    trailing: 0
                 )
                 
                 let groupSize = NSCollectionLayoutSize(
-                    widthDimension: .fractionalWidth(1 / 2),
-                    heightDimension: .fractionalHeight(1 / 1.8)
+                    widthDimension: .estimated(adaptiveItemWidth * 0.95),
+                    heightDimension: .estimated(adaptiveItemHeight * 2)
                 )
                 let layoutGroup = NSCollectionLayoutGroup.vertical(
                     layoutSize: groupSize,
                     subitem: layoutItem,
                     count: 2
                 )
-                layoutGroup.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 0,
-                    trailing: 10
-                )
+                layoutGroup.interItemSpacing = .fixed(adaptiveSpacing)
                 
                 let layoutSection = NSCollectionLayoutSection(group: layoutGroup)
                 layoutSection.orthogonalScrollingBehavior = .continuous
@@ -58,7 +73,7 @@ final class AlbumsLayout {
                     top: 0,
                     leading: 0,
                     bottom: 0,
-                    trailing: 5
+                    trailing: 0
                 )
                 return layoutSection
             case 1:
@@ -69,14 +84,14 @@ final class AlbumsLayout {
                 let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
                 layoutItem.contentInsets = .init(
                     top: 0,
-                    leading: 5,
+                    leading: adaptiveSpacing / 2,
                     bottom: 0,
-                    trailing: 5
+                    trailing: adaptiveSpacing / 2
                 )
                 
                 let groupSize = NSCollectionLayoutSize(
-                    widthDimension: .fractionalWidth(1 / 2),
-                    heightDimension: .fractionalHeight(1 / 3.3)
+                    widthDimension: .absolute(adaptiveItemWidth),
+                    heightDimension: .absolute(adaptiveItemHeight)
                 )
                 let layoutGroup = NSCollectionLayoutGroup.horizontal(
                     layoutSize: groupSize,
@@ -102,40 +117,28 @@ final class AlbumsLayout {
                     top: 0,
                     leading: 0,
                     bottom: 0,
-                    trailing: 5
+                    trailing: adaptiveSpacing
                 )
                 return layoutSection
             case 2:
-                let itemSize = NSCollectionLayoutSize(
-                    widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalHeight(1)
-                )
-                let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
-                layoutItem.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
+                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1),
+                                                      heightDimension: .fractionalHeight(1))
+                let layOutItem = NSCollectionLayoutItem(layoutSize: itemSize)
+                layOutItem.contentInsets = NSDirectionalEdgeInsets(
+                    top: adaptiveSpacing / 2, 
+                    leading: 0, 
+                    bottom: adaptiveSpacing / 2, 
                     trailing: 0
                 )
                 
+                let adaptiveRowHeight: CGFloat = 44
                 let groupSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalWidth(1 / 1.2)
+                    heightDimension: .absolute(adaptiveRowHeight)
                 )
-                let layoutGroup = NSCollectionLayoutGroup.vertical(
-                    layoutSize: groupSize,
-                    subitems: [layoutItem]
-                )
-                layoutGroup.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
-                    trailing: 0
-                )
+                let layoutGroup = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [layOutItem])
                 
-                let layoutSection = NSCollectionLayoutSection(group: layoutGroup)
-                layoutSection.orthogonalScrollingBehavior = .continuous
-                
+                let sectionLayout = NSCollectionLayoutSection(group: layoutGroup)
                 let layoutSectionHeaderSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(0.93),
                     heightDimension: .estimated(80)
@@ -145,46 +148,33 @@ final class AlbumsLayout {
                     elementKind: UICollectionView.elementKindSectionHeader,
                     alignment: .top
                 )
-                layoutSection.boundarySupplementaryItems = [layoutSectionHeader]
-                
-                layoutSection.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
-                    trailing: 0
+                sectionLayout.boundarySupplementaryItems = [layoutSectionHeader]
+                sectionLayout.contentInsets = NSDirectionalEdgeInsets(
+                    top: 0, 
+                    leading: adaptiveSpacing, 
+                    bottom: adaptiveSpacing / 2, 
+                    trailing: adaptiveSpacing
                 )
-                return layoutSection
+                return sectionLayout
             default:
-                let itemSize = NSCollectionLayoutSize(
-                    widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalHeight(1)
-                )
-                let layoutItem = NSCollectionLayoutItem(layoutSize: itemSize)
-                layoutItem.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
+                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1),
+                                                      heightDimension: .fractionalHeight(1))
+                let layOutItem = NSCollectionLayoutItem(layoutSize: itemSize)
+                layOutItem.contentInsets = NSDirectionalEdgeInsets(
+                    top: adaptiveSpacing / 2, 
+                    leading: 0, 
+                    bottom: adaptiveSpacing / 2, 
                     trailing: 0
                 )
                 
+                let adaptiveRowHeight: CGFloat = 44
                 let groupSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(1),
-                    heightDimension: .fractionalWidth(1)
+                    heightDimension: .absolute(adaptiveRowHeight)
                 )
-                let layoutGroup = NSCollectionLayoutGroup.vertical(
-                    layoutSize: groupSize,
-                    subitems: [layoutItem]
-                )
-                layoutGroup.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
-                    trailing: 0
-                )
+                let layoutGroup = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [layOutItem])
                 
-                let layoutSection = NSCollectionLayoutSection(group: layoutGroup)
-                layoutSection.orthogonalScrollingBehavior = .continuous
-                
+                let sectionLayout = NSCollectionLayoutSection(group: layoutGroup)
                 let layoutSectionHeaderSize = NSCollectionLayoutSize(
                     widthDimension: .fractionalWidth(0.93),
                     heightDimension: .estimated(80)
@@ -194,15 +184,14 @@ final class AlbumsLayout {
                     elementKind: UICollectionView.elementKindSectionHeader,
                     alignment: .top
                 )
-                layoutSection.boundarySupplementaryItems = [layoutSectionHeader]
-                
-                layoutSection.contentInsets = NSDirectionalEdgeInsets(
-                    top: 0,
-                    leading: 0,
-                    bottom: 5,
-                    trailing: 0
+                sectionLayout.boundarySupplementaryItems = [layoutSectionHeader]
+                sectionLayout.contentInsets = NSDirectionalEdgeInsets(
+                    top: 0, 
+                    leading: adaptiveSpacing, 
+                    bottom: adaptiveSpacing / 2, 
+                    trailing: adaptiveSpacing
                 )
-                return layoutSection
+                return sectionLayout
             }
         }
     }
