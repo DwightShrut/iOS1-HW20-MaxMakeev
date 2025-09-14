@@ -12,6 +12,13 @@ class MyAlbumsCell: UICollectionViewCell {
     
     static let identifier = "MyAlbumsCell"
     
+    // MARK: - Adaptive Size Properties
+    
+    private var adaptiveImageSize: CGFloat {
+        let screenWidth = UIScreen.main.bounds.width
+        return screenWidth * 0.45
+    }
+    
     // MARK: - Outlets
     
     private lazy var imageView: UIImageView = {
@@ -25,6 +32,8 @@ class MyAlbumsCell: UICollectionViewCell {
     private lazy var descriptionTitle: UILabel = {
         let title = UILabel()
         title.font = .systemFont(ofSize: 16)
+        title.numberOfLines = 2
+        title.lineBreakMode = .byTruncatingTail
         return title
     }()
     
@@ -66,9 +75,8 @@ class MyAlbumsCell: UICollectionViewCell {
     
     private func setupLayout() {
         imageView.snp.makeConstraints { make in
-            
             make.top.left.right.equalTo(contentView)
-            make.width.height.equalTo(180)
+            make.width.height.equalTo(adaptiveImageSize)
         }
         viewStack.snp.makeConstraints { make in
             make.top.equalTo(imageView.snp.bottom).offset(8)
